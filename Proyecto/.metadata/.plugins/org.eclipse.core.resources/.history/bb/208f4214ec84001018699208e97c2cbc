@@ -1,0 +1,5 @@
+package com.superpet.ProyectoSuperpet.model;
+
+public class ProductoDTO {
+
+}

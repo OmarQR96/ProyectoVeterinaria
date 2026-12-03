@@ -1,0 +1,31 @@
+package com.superpet.ProyectoSuperpet.controller;
+
+import org.springframework.security.core.Authentication;
+import org.springframework.ui.Model;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class HomeController {
+
+	
+    @GetMapping("/login")
+    public String login() {
+        return "login"; // templates/login.html
+    }
+    
+    
+    @GetMapping("/menu")
+    public String menu(Model model, Authentication auth) {
+        String rol = auth.getAuthorities().stream()
+                .map(Object::toString)
+                .findFirst()
+                .orElse("ROLE_CLIENTE");
+
+        model.addAttribute("rol", rol);
+        return "menu";
+    }
+    
+  
+
+}
